@@ -1,7 +1,9 @@
+import json
 import sys
 import os
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
+from agents.automation_agent import AutomationAgent
 from graph.qa_graph import QAGraph
 from config.settings import PROJECT_NAME
 
@@ -27,4 +29,10 @@ if __name__ == "__main__":
     test_cases = tc_agent.run(requirements)
 
     print(">>> Generated Test Cases")
+    test_cases = json.loads(test_cases)
     print(test_cases)
+
+    automation_agent = AutomationAgent()
+    files = automation_agent.run(test_cases)
+
+    print("Generated test files:", files)
